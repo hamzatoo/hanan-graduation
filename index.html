@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة حفل تخرج | المهندسة حنان غياث العكيلي</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل الخطوط العربية الفاخرة: Aref Ruqaa و Amiri و IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        beigeLight: '#EFE6D8',
+                        beigeBorder: '#E3D5C1',
+                        mocha: '#A67B5B',
+                        mochaLight: '#C8A98E',
+                        espresso: '#4A3728',
+                        roseGold: '#D4A59A',
+                        champagne: '#E8D5B7',
+                    },
+                    fontFamily: {
+                        ruqaa: ['Aref Ruqaa', 'serif'],
+                        amiri: ['Amiri', 'serif'],
+                        plex: ['IBM Plex Sans Arabic', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FAF6F0;
+            color: #4A3728;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(212, 165, 154, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(166, 123, 91, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(239, 230, 216, 0.5) 0%, transparent 60%);
+        }
+
+        /* ==========================================
+           تنسيقات المغلف التفاعلي بملء الشاشة (GPU-Accelerated)
+           ========================================== */
+        #envelope-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 35%, #F5EDE2 0%, #E7D8C5 55%, #D3BCA2 100%);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+            overflow: hidden;
+        }
+        #envelope-overlay.zoom-out {
+            opacity: 0;
+            transform: scale(1.18);
+            pointer-events: none;
+        }
+
+        .envelope-stage {
+            position: relative;
+            width: min(90vw, 420px);
+            aspect-ratio: 4 / 2.7;
+            perspective: 1200px;
+            z-index: 10;
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #EDE0CE 0%, #DFCCB4 100%);
+            border-radius: 18px;
+            box-shadow: 0 28px 60px -15px rgba(74, 55, 40, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+        }
+
+        /* المثلث العلوي للمغلف (يفتح بتقنية 3D) */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(180deg, #E5D4BD 0%, #D4BC9F 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+            z-index: 4;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            box-shadow: 0 8px 20px rgba(74, 55, 40, 0.14);
+        }
+        .envelope-stage.opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* جيب المغلف الأمامي */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(242, 231, 215, 0.96) 0%, rgba(226, 208, 184, 0.96) 100%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+        }
+        .envelope-pocket::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, rgba(235, 222, 203, 0.96) 0%, rgba(219, 199, 173, 0.96) 100%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+        }
+        .envelope-bottom {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: linear-gradient(0deg, #D9C3A8 0%, #E7D7C1 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            pointer-events: none;
+        }
+
+        /* شريط الساتان */
+        .ribbon-h, .ribbon-v {
+            position: absolute;
+            background: linear-gradient(90deg, #B5876A, #D4A59A, #A67B5B);
+            z-index: 5;
+            transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+            pointer-events: none;
+        }
+        .ribbon-h {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 22px;
+            transform: translateY(-50%);
+            box-shadow: 0 3px 10px rgba(74, 55, 40, 0.18);
+        }
+        .ribbon-v {
+            top: 0;
+            left: 50%;
+            width: 22px;
+            height: 100%;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, #B5876A, #D4A59A, #A67B5B);
+            box-shadow: 0 3px 10px rgba(74, 55, 40, 0.18);
+        }
+        .envelope-stage.opened .ribbon-h {
+            opacity: 0;
+            transform: translateY(-50%) scaleX(1.18);
+        }
+        .envelope-stage.opened .ribbon-v {
+            opacity: 0;
+            transform: translateX(-50%) scaleY(1.18);
+        }
+
+        /* زر الفيونكة التفاعلي */
+        #bow-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            pointer-events: auto;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            padding: 0;
+            transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+            filter: drop-shadow(0 8px 16px rgba(74, 55, 40, 0.25));
+            -webkit-tap-highlight-color: transparent;
+        }
+        #bow-btn:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+        #bow-btn:active {
+            transform: translate(-50%, -50%) scale(0.96);
+        }
+        .envelope-stage.opened #bow-btn {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.4) rotate(-18deg);
+            pointer-events: none;
+        }
+
+        /* زر القلب النابض بعد فتح المغلف */
+        #heart-reveal-btn {
+            position: absolute;
+            top: 44%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            z-index: 2;
+            opacity: 0;
+            pointer-events: none;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            padding: 0;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+            will-change: transform, opacity;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .envelope-stage.opened #heart-reveal-btn {
+            opacity: 1;
+            transform: translate(-50%, -105%) scale(1);
+            pointer-events: auto;
+            z-index: 25;
+        }
+        #bow-btn:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+        .envelope-stage.opened #bow-btn {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.4) rotate(-18deg);
+            pointer-events: none;
+        }
+
+        /* زر القلب النابض بعد فتح المغلف */
+        #heart-reveal-btn {
+            position: absolute;
+            top: 44%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            z-index: 2;
+            opacity: 0;
+            pointer-events: none;
+            cursor: pointer;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+            will-change: transform, opacity;
+        }
+        .envelope-stage.opened #heart-reveal-btn {
+            opacity: 1;
+            transform: translate(-50%, -105%) scale(1);
+            pointer-events: auto;
+            z-index: 7;
+        }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .heart-pulse {
+            animation: heartBeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 10px 24px rgba(181, 108, 99, 0.45));
+        }
+
+        /* قلوب بسيطة تطفو للأعلى في خلفية المغلف */
+        @keyframes floatHeartUp {
+            0% { transform: translateY(20px) scale(0.8); opacity: 0; }
+            20% { opacity: 0.55; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-160px) scale(1.1); opacity: 0; }
+        }
+        .env-heart {
+            animation: floatHeartUp 6s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+
+        /* تأثير زجاجي خفيف وسلس بدون backdrop-filter ثقيل */
+        .glass-card {
+            background: rgba(255, 252, 247, 0.92);
+            border: 1px solid rgba(227, 213, 193, 0.9);
+            box-shadow: 0 14px 32px -14px rgba(74, 55, 40, 0.08);
+            will-change: transform;
+        }
+        .animate-float, .animate-float-reverse, .animate-twinkle {
+            will-change: transform, opacity;
+        }
+
+        /* نبض خفيف للثواني */
+        @keyframes pulseSoft {
+            0% { transform: scale3d(1, 1, 1); }
+            50% { transform: scale3d(1.05, 1.05, 1); }
+            100% { transform: scale3d(1, 1, 1); }
+        }
+        .pulse-tick {
+            animation: pulseSoft 0.35s ease-out;
+            will-change: transform;
+        }
+
+        /* تأثير الظهور عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out;
+            will-change: transform, opacity;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* بطاقة دافئة خفيفة بدون فلاتر ثقيلة لضمان 60fps */
+        .glass-card {
+            background: rgba(255, 252, 247, 0.95);
+            border: 1px solid rgba(227, 213, 193, 0.9);
+            box-shadow: 0 12px 30px -12px rgba(74, 55, 40, 0.08);
+        }
+
+        /* كانفاس القصاصات الاحتفالية */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* تدرج ذهبي بني للنص */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #4A3728 0%, #8C6245 50%, #A67B5B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8A98E;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A67B5B;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-roseGold/30 selection:text-espresso overflow-hidden">
+
+    <!-- ==========================================
+         شاشة المغلف التفاعلي بملء الشاشة (Intro Overlay)
+         ========================================== -->
+    <div id="envelope-overlay" aria-label="افتح دعوة التخرج">
+        <!-- نجوم ذهبية متلألئة وقلوب بسيطة في خلفية المغلف -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <svg class="absolute top-[14%] right-[12%] w-6 h-6 text-mocha/50 animate-twinkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/></svg>
+            <svg class="absolute top-[22%] left-[15%] w-5 h-5 text-roseGold/70 animate-twinkle" style="animation-delay:0.8s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/></svg>
+            <svg class="absolute bottom-[20%] right-[18%] w-5 h-5 text-champagne animate-twinkle" style="animation-delay:1.4s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/></svg>
+            <svg class="absolute bottom-[24%] left-[12%] w-6 h-6 text-mocha/40 animate-twinkle" style="animation-delay:0.4s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/></svg>
+            <svg class="absolute bottom-[10%] left-[25%] w-5 h-5 text-roseGold/60 env-heart" style="animation-delay:0.2s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg class="absolute bottom-[14%] right-[24%] w-4 h-4 text-mocha/45 env-heart" style="animation-delay:2.1s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg class="absolute bottom-[18%] left-[52%] w-6 h-6 text-roseGold/50 env-heart" style="animation-delay:3.5s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+
+        <p class="font-ruqaa text-2xl sm:text-3xl text-espresso mb-8 tracking-wide z-10 text-center px-4">
+            دعوة خاصة لحفل تخرج حنان غياث العكيلي
+        </p>
+
+        <!-- جسم المغلف ثلاثي الأبعاد -->
+        <div class="envelope-stage" id="envelope-stage">
+            <div class="envelope-body"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-bottom"></div>
+
+            <!-- شرائط الساتان -->
+            <div class="ribbon-h"></div>
+            <div class="ribbon-v"></div>
+
+            <!-- الخطوة 1: زر الفيونكة التفاعلي -->
+            <button id="bow-btn" type="button" onclick="openEnvelope()" aria-label="اضغط على الفيونكة لفتح المغلف">
+                <svg class="w-28 h-20 sm:w-32 sm:h-24 text-roseGold" viewBox="0 0 120 80" fill="currentColor">
+                    <!-- الأذنان -->
+                    <path d="M60 40 C42 12, 12 6, 8 28 C4 48, 30 54, 60 40 Z" fill="#C98F82"/>
+                    <path d="M60 40 C78 12, 108 6, 112 28 C116 48, 90 54, 60 40 Z" fill="#C98F82"/>
+                    <path d="M60 40 C44 20, 20 18, 18 30 C16 42, 34 46, 60 40 Z" fill="#D4A59A"/>
+                    <path d="M60 40 C76 20, 100 18, 102 30 C104 42, 86 46, 60 40 Z" fill="#D4A59A"/>
+                    <!-- الأشرطة المتدلية -->
+                    <path d="M55 44 L36 78 L49 71 L57 78 L60 48 Z" fill="#B57B6E"/>
+                    <path d="M65 44 L84 78 L71 71 L63 78 L60 48 Z" fill="#B57B6E"/>
+                    <!-- العقدة المركزية -->
+                    <ellipse cx="60" cy="40" rx="11" ry="9" fill="#A67B5B"/>
+                    <ellipse cx="60" cy="39" rx="7" ry="5" fill="#D4A59A" opacity="0.5"/>
+                </svg>
+            </button>
+
+            <!-- الخطوة 2: زر القلب النابض بعد فتح الغطاء -->
+            <button id="heart-reveal-btn" type="button" onclick="enterInvitation()" aria-label="اضغط على القلب للدخول إلى الدعوة">
+                <div class="heart-pulse flex flex-col items-center">
+                    <svg class="w-20 h-20 sm:w-24 sm:h-24 text-[#C67D73]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </button>
+        </div>
+
+        <p id="envelope-hint" class="mt-8 text-sm sm:text-base font-medium text-espresso/80 bg-cream/70 px-5 py-2 rounded-full border border-beigeBorder z-10 transition-all duration-300">
+            اضغط لفتح المغلف
+        </p>
+    </div>
+
+    <!-- كانفاس الاحتفال (Confetti & Flying Caps) -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- عناصر خلفية عائمة ناعمة (قبعات تخرج ونجوم) -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- قبعة تخرج 1 -->
+        <svg class="absolute top-16 right-[6%] w-12 h-12 md:w-16 md:h-16 text-mocha/20 animate-float" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M32 10L4 24l28 14 28-14L32 10zm0 32.5L14 33.5V45c0 4.5 8 9 18 9s18-4.5 18-9V33.5l-18 9z"/>
+            <path d="M56 26v16a2 2 0 1 1-4 0V28l4-2z" opacity="0.8"/>
+            <circle cx="54" cy="43" r="3" opacity="0.8"/>
+        </svg>
+        <!-- قبعة تخرج 2 -->
+        <svg class="absolute top-1/3 left-[5%] w-10 h-10 md:w-14 md:h-14 text-roseGold/30 animate-float-reverse" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M32 10L4 24l28 14 28-14L32 10zm0 32.5L14 33.5V45c0 4.5 8 9 18 9s18-4.5 18-9V33.5l-18 9z"/>
+            <path d="M56 26v16a2 2 0 1 1-4 0V28l4-2z"/>
+        </svg>
+        <!-- شرارة ولمعة ذهبية خفيفة -->
+        <svg class="absolute top-28 left-[18%] w-5 h-5 text-mocha/40 animate-twinkle" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z"/>
+        </svg>
+    </div>
+
+    <!-- الشريط العلوي الناعم -->
+    <header class="relative z-10 w-full py-4 px-4 sm:px-8">
+        <div class="max-w-5xl mx-auto flex items-center justify-between glass-card rounded-full px-5 py-2.5">
+            <div class="flex items-center gap-2">
+                <!-- أيقونة فيونكة ناعمة -->
+                <svg class="w-6 h-6 text-roseGold" viewBox="0 0 64 40" fill="currentColor">
+                    <path d="M32 20c-8-10-20-16-26-10s2 18 14 14c4-1.3 8-2.5 12-4zM32 20c8-10 20-16 26-10s-2 18-14 14c-4-1.3-8-2.5-12-4z"/>
+                    <circle cx="32" cy="20" r="5" class="text-mocha" fill="currentColor"/>
+                    <path d="M29 24l-6 14 6-3 3 3-3-14zM35 24l6 14-6-3-3 3 3-14z" opacity="0.85"/>
+                </svg>
+                <span class="font-amiri text-lg font-bold text-espresso">دعوة تخرج</span>
+            </div>
+            <nav class="flex items-center gap-4 sm:gap-6 text-sm font-medium text-mocha">
+                <a href="#countdown" class="hover:text-espresso transition-colors">العداد</a>
+                <a href="#details" class="hover:text-espresso transition-colors">التفاصيل</a>
+                <a href="#wishes" class="hover:text-espresso transition-colors">التهاني</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-20">
+
+        <!-- القسم الأول: الواجهة الرئيسية (Hero Section) -->
+        <section class="pt-10 pb-14 md:pt-16 md:pb-20 text-center flex flex-col items-center">
+            <!-- زخرفة فيونكة وقبعة تخرج علوية -->
+            <div class="relative inline-flex items-center justify-center mb-6 reveal active">
+                <div class="w-24 h-24 md:w-28 md:h-28 rounded-full bg-beigeLight/90 border border-beigeBorder flex items-center justify-center shadow-inner relative">
+                    <svg class="w-14 h-14 md:w-16 md:h-16 text-espresso animate-float" viewBox="0 0 64 64" fill="currentColor">
+                        <path d="M32 10L4 24l28 14 28-14L32 10zm0 32.5L14 33.5V45c0 4.5 8 9 18 9s18-4.5 18-9V33.5l-18 9z"/>
+                        <path d="M56 26v16a2 2 0 1 1-4 0V28l4-2z" class="text-roseGold"/>
+                        <circle cx="54" cy="43" r="3" class="text-roseGold"/>
+                    </svg>
+                    <!-- لمعات حول القبعة -->
+                    <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-roseGold/70 animate-twinkle"></span>
+                    <span class="absolute bottom-2 -left-2 w-2.5 h-2.5 rounded-full bg-mocha/60 animate-twinkle" style="animation-delay: 1s"></span>
+                </div>
+            </div>
+
+            <!-- نص ترحيبي -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-beigeLight/80 border border-beigeBorder text-mocha text-sm font-medium mb-5 reveal active">
+                <span>بكل فخر وسعادة.. ندعوكم لمشاركتنا فرحتنا</span>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="font-amiri text-3xl sm:text-4xl md:text-5xl text-mocha font-normal mb-3 reveal active">
+                حفل تخرج ومناقشة مشروع
+            </h1>
+
+            <!-- اسم الخريجة -->
+            <h2 class="font-ruqaa text-4xl sm:text-5xl md:text-7xl font-bold gold-gradient-text leading-tight mb-4 py-2 reveal active">
+                المهندسة حنان غياث العكيلي
+            </h2>
+
+            <!-- التخصص -->
+            <div class="flex items-center justify-center gap-3 mb-8 reveal active">
+                <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-mocha/50 to-transparent"></span>
+                <p class="text-lg sm:text-xl font-medium text-espresso bg-white/60 px-5 py-1.5 rounded-full border border-beigeBorder/80">
+                    هندسة معلوماتية
+                </p>
+                <span class="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-mocha/50 to-transparent"></span>
+            </div>
+
+            <!-- أزرار التفاعل الرئيسية -->
+            <div class="flex flex-wrap items-center justify-center gap-4 reveal active">
+                <button id="celebrate-btn" class="group relative inline-flex items-center gap-2.5 bg-espresso hover:bg-mocha text-cream font-medium px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95">
+                    <svg class="w-5 h-5 text-champagne group-hover:rotate-12 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <span>أطلق قبعات التخرج 🎉</span>
+                </button>
+                <a href="#details" class="inline-flex items-center gap-2 bg-beigeLight/90 hover:bg-beigeBorder text-espresso border border-beigeBorder font-medium px-7 py-3.5 rounded-full transition-all duration-300 active:scale-95">
+                    <span>تفاصيل الدعوة</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- القسم الثاني: العداد التنازلي المباشر -->
+        <section id="countdown" class="py-8 md:py-12 reveal">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-10 text-center relative overflow-hidden">
+                <!-- فيونكة زخرفية أعلى البطاقة -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-4 bg-gradient-to-r from-transparent via-roseGold/50 to-transparent rounded-full"></div>
+
+                <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-espresso mb-2">
+                    العد التنازلي للحظة المنتظرة
+                </h3>
+                <p class="text-mocha text-sm sm:text-base mb-8">
+                    السبت، 9 يناير 2027 • الساعة 12:00 ظهراً
+                </p>
+
+                <!-- شبكة العداد -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto" id="countdown-grid">
+                    <!-- الأيام -->
+                    <div class="bg-cream/90 border border-beigeBorder rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col items-center justify-center">
+                        <span id="days" class="font-plex text-3xl sm:text-5xl font-bold text-espresso tracking-tight">00</span>
+                        <span class="text-mocha text-xs sm:text-sm font-medium mt-2">يوم</span>
+                    </div>
+                    <!-- الساعات -->
+                    <div class="bg-cream/90 border border-beigeBorder rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col items-center justify-center">
+                        <span id="hours" class="font-plex text-3xl sm:text-5xl font-bold text-espresso tracking-tight">00</span>
+                        <span class="text-mocha text-xs sm:text-sm font-medium mt-2">ساعة</span>
+                    </div>
+                    <!-- الدقائق -->
+                    <div class="bg-cream/90 border border-beigeBorder rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col items-center justify-center">
+                        <span id="minutes" class="font-plex text-3xl sm:text-5xl font-bold text-espresso tracking-tight">00</span>
+                        <span class="text-mocha text-xs sm:text-sm font-medium mt-2">دقيقة</span>
+                    </div>
+                    <!-- الثواني -->
+                    <div class="bg-beigeLight/70 border border-roseGold/40 rounded-3xl p-4 sm:p-6 shadow-sm flex flex-col items-center justify-center">
+                        <span id="seconds" class="font-plex text-3xl sm:text-5xl font-bold text-mocha tracking-tight">00</span>
+                        <span class="text-espresso text-xs sm:text-sm font-medium mt-2">ثانية</span>
+                    </div>
+                </div>
+
+                <!-- رسالة تظهر عند انتهاء العداد -->
+                <div id="countdown-done" class="hidden mt-6 p-4 rounded-2xl bg-roseGold/20 border border-roseGold/40 text-espresso font-amiri text-xl font-bold">
+                    ✨ حانت لحظة التخرج! ألف مبارك للمهندسة حنان غياث العكيلي 🎓✨
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم الثالث: بطاقة تفاصيل الحفل ومشروع التخرج -->
+        <section id="details" class="py-8 md:py-12 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- تفاصيل الموعد والتخصص -->
+                <div class="lg:col-span-5 glass-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 rounded-2xl bg-beigeLight flex items-center justify-center text-mocha">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-amiri text-2xl font-bold text-espresso">تفاصيل الحفل</h3>
+                        </div>
+
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-cream/70 border border-beigeBorder/60">
+                                <span class="text-roseGold mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-xs text-mocha font-medium">التاريخ</p>
+                                    <p class="text-base font-bold text-espresso">السبت، 9 / 1 / 2027</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-cream/70 border border-beigeBorder/60">
+                                <span class="text-roseGold mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-xs text-mocha font-medium">الوقت</p>
+                                    <p class="text-base font-bold text-espresso">الساعة 12:00 ظهراً</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-cream/70 border border-beigeBorder/60">
+                                <span class="text-roseGold mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-xs text-mocha font-medium">التخصص الأكاديمي</p>
+                                    <p class="text-base font-bold text-espresso">هندسة معلوماتية</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-cream/70 border border-beigeBorder/60">
+                                <span class="text-roseGold mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-xs text-mocha font-medium">المكان</p>
+                                    <p class="text-base font-bold text-espresso">مسرح جامعة الجزيرة الخاصة - مسرح الهندسات</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- زر تأكيد الحضور -->
+                    <div class="mt-6">
+                        <button id="rsvp-btn" class="w-full py-3.5 px-6 rounded-2xl bg-mocha hover:bg-espresso text-cream font-medium shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 active:scale-[0.98]">
+                            <span>تأكيد الحضور ومشاركة الفرحة</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقة مشروع التخرج: نيرس نت (NurseNet) -->
+                <div class="lg:col-span-7 glass-card rounded-[2rem] p-6 sm:p-10 relative overflow-hidden flex flex-col justify-center">
+                    <!-- خلفية زخرفية خفيفة -->
+                    <svg class="absolute -left-10 -bottom-10 w-52 h-52 text-beigeLight/80 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+                        <path d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,72.9,41.7C64.4,54.2,53,64.6,39.7,72.3C26.4,80,11.2,85,-3.6,89.9C-18.4,94.8,-32.8,99.6,-45.8,94.1C-58.8,88.6,-70.4,72.8,-78.7,56.3C-87,39.8,-92,22.6,-91.4,5.7C-90.8,-11.2,-84.6,-27.8,-74.8,-41.8C-65,-55.8,-51.6,-67.2,-37.1,-74.3C-22.6,-81.4,-7.1,-84.2,7.3,-82.2C21.7,-80.2,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+                    </svg>
+
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-roseGold/20 text-espresso text-xs font-bold mb-4">
+                            <span class="w-2 h-2 rounded-full bg-roseGold"></span>
+                            مشروع التخرج
+                        </span>
+
+                        <h3 class="font-amiri text-3xl sm:text-4xl font-bold text-espresso mb-2">
+                            نيرس نت <span class="text-mocha font-plex font-light text-2xl sm:text-3xl">| NurseNet</span>
+                        </h3>
+
+                        <div class="w-16 h-1 bg-gradient-to-l from-mocha to-roseGold rounded-full mb-5"></div>
+
+                        <p class="text-espresso/85 text-base sm:text-lg leading-relaxed mb-6">
+                            رحلة من الشغف والإبداع في عالم <strong class="text-espresso">الهندسة المعلوماتية</strong>، تتوّج بمشروع
+                            <strong class="text-mocha">نيرس نت (NurseNet)</strong>؛ منصة تقنية ذكية تهدف إلى تسخير التكنولوجيا الحديثة لخدمة قطاع الرعاية الصحية وتسهيل التواصل وتنظيم الخدمات التمريضية بأسلوب عصري وموثوق.
+                        </p>
+
+                        <!-- وسوم لطيفة -->
+                        <div class="flex flex-wrap gap-2.5">
+                            <span class="px-4 py-1.5 rounded-full bg-cream border border-beigeBorder text-mocha text-sm font-medium">
+                                💻 هندسة معلوماتية
+                            </span>
+                            <span class="px-4 py-1.5 rounded-full bg-cream border border-beigeBorder text-mocha text-sm font-medium">
+                                🩺 رعاية صحية ذكية
+                            </span>
+                            <span class="px-4 py-1.5 rounded-full bg-cream border border-beigeBorder text-mocha text-sm font-medium">
+                                ✨ ابتكار وتطوير
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم الرابع: اترك رسالة تهنئة -->
+        <section id="wishes" class="py-8 md:py-12 reveal">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-10">
+                <div class="text-center mb-8">
+                    <h3 class="font-amiri text-3xl font-bold text-espresso mb-2">دفتر التهاني والذكريات</h3>
+                    <p class="text-mocha text-sm sm:text-base">
+                        اترك كلمة جميلة أو دعوة صادقة للمهندسة حنان لتبقى ذكرى دافئة في يوم تخرجها
+                    </p>
+                </div>
+
+                <!-- نموذج إضافة تهنئة مبسط (رسالة صغيرة فقط) -->
+                <form id="wish-form" class="max-w-xl mx-auto mb-8 space-y-4">
+                    <textarea id="wish-message" rows="3" required placeholder="اكتب رسالة صغيرة لحنان هنا..." class="w-full px-5 py-3.5 rounded-2xl bg-cream/90 border border-beigeBorder text-espresso placeholder:text-mocha/50 focus:outline-none focus:ring-2 focus:ring-mocha/40 transition-all resize-none"></textarea>
+                    <div class="text-center">
+                        <button type="submit" class="inline-flex items-center gap-2 bg-espresso hover:bg-mocha text-cream font-medium px-8 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-300 active:scale-95">
+                            <span>إرسال رسالة</span>
+                            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- لوحة عرض التهاني (تبدأ فارغة تماماً) -->
+                <div id="wishes-board" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- تذييل الصفحة -->
+        <footer class="mt-10 text-center text-mocha text-sm reveal">
+            <div class="inline-flex items-center gap-2 mb-2">
+                <span class="h-[1px] w-8 bg-beigeBorder"></span>
+                <svg class="w-5 h-5 text-roseGold" viewBox="0 0 64 40" fill="currentColor">
+                    <path d="M32 20c-8-10-20-16-26-10s2 18 14 14c4-1.3 8-2.5 12-4zM32 20c8-10 20-16 26-10s-2 18-14 14c-4-1.3-8-2.5-12-4z"/>
+                    <circle cx="32" cy="20" r="5" class="text-mocha" fill="currentColor"/>
+                </svg>
+                <span class="h-[1px] w-8 bg-beigeBorder"></span>
+            </div>
+            <p class="font-amiri text-lg text-espresso">بانتظار حضوركم المبهج لنصنع أجمل الذكريات</p>
+            <p class="mt-1 opacity-75">دعوة حفل تخرج المهندسة حنان غياث العكيلي • 2027</p>
+        </footer>
+    </main>
+
+    <!-- نافذة رسالة أنيقة (Toast / Modal بديلة عن alert) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/40 backdrop-blur-sm p-4">
+        <div class="bg-cream border border-beigeBorder rounded-[2rem] p-7 max-w-sm w-full text-center shadow-2xl transform transition-all scale-95 opacity-0" id="modal-box">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-beigeLight flex items-center justify-center text-3xl">
+                🤎
+            </div>
+            <h4 class="font-amiri text-2xl font-bold text-espresso mb-2" id="modal-title">أهلاً بكِ!</h4>
+            <p class="text-mocha text-sm leading-relaxed mb-6" id="modal-text">
+                تم تأكيد حضورك بكل سرور. بانتظارك يوم السبت 9 يناير 2027 الساعة 12:00 ظهراً.
+            </p>
+            <button id="close-modal" class="px-8 py-2.5 rounded-full bg-espresso hover:bg-mocha text-cream font-medium transition-colors">
+                حسناً
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 0. منطق المغلف التفاعلي (الفيونكة ← القلب ← فتح الدعوة)
+        // ==========================================
+        function openEnvelope() {
+            const envelopeStage = document.getElementById('envelope-stage');
+            const envelopeHint = document.getElementById('envelope-hint');
+            if (!envelopeStage) return;
+            envelopeStage.classList.add('opened');
+            if (envelopeHint) {
+                envelopeHint.textContent = 'اضغط على القلب للدخول إلى الدعوة';
+            }
+        }
+
+        function enterInvitation() {
+            const envelopeOverlay = document.getElementById('envelope-overlay');
+            if (!envelopeOverlay) return;
+            envelopeOverlay.classList.add('zoom-out');
+            document.body.classList.remove('overflow-hidden');
+            setTimeout(() => {
+                envelopeOverlay.style.display = 'none';
+            }, 900);
+        }
+
+        // ربط الأحداث بـ addEventListener أيضاً لضمان العمل على كافة المتصفحات والهواتف
+        const bowBtn = document.getElementById('bow-btn');
+        const heartRevealBtn = document.getElementById('heart-reveal-btn');
+        if (bowBtn) {
+            bowBtn.addEventListener('click', openEnvelope);
+        }
+        if (heartRevealBtn) {
+            heartRevealBtn.addEventListener('click', enterInvitation);
+        }
+
+        // ==========================================
+        // 1. العداد التنازلي المباشر (السبت 9 يناير 2027 - 12:00 ظهراً)
+        // ==========================================
+        const targetDate = new Date(2027, 0, 9, 12, 0, 0).getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownDoneEl = document.getElementById('countdown-done');
+
+        function pad(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                if (daysEl) daysEl.textContent = '00';
+                if (hoursEl) hoursEl.textContent = '00';
+                if (minutesEl) minutesEl.textContent = '00';
+                if (secondsEl) secondsEl.textContent = '00';
+                if (countdownDoneEl) countdownDoneEl.classList.remove('hidden');
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            if (daysEl) daysEl.textContent = pad(days);
+            if (hoursEl) hoursEl.textContent = pad(hours);
+            if (minutesEl) minutesEl.textContent = pad(minutes);
+            if (secondsEl) {
+                secondsEl.textContent = pad(seconds);
+                secondsEl.classList.remove('pulse-tick');
+                void secondsEl.offsetWidth;
+                secondsEl.classList.add('pulse-tick');
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ==========================================
+        // 2. إظهار العناصر بسلاسة عند التمرير
+        // ==========================================
+        const revealItems = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealItems.forEach(el => observer.observe(el));
+        } else {
+            revealItems.forEach(el => el.classList.add('active'));
+        }
+
+        // ==========================================
+        // 3. القصاصات الاحتفالية الخفيفة وقبعات التخرج
+        // ==========================================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const confettiColors = ['#A67B5B', '#D4A59A', '#E8D5B7', '#C8A98E', '#4A3728'];
+
+        function launchCelebration() {
+            for (let i = 0; i < 42; i++) {
+                particles.push({
+                    x: canvas.width * (0.2 + Math.random() * 0.6),
+                    y: canvas.height * 0.65,
+                    vx: (Math.random() - 0.5) * 9,
+                    vy: -6 - Math.random() * 8,
+                    size: 6 + Math.random() * 8,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.2,
+                    life: 1,
+                    isCap: i % 6 === 0
+                });
+            }
+            if (!animId) {
+                animateParticles();
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.22;
+                p.rotation += p.vRot;
+                p.life -= 0.012;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                if (p.isCap) {
+                    ctx.font = '18px serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('🎓', 0, 0);
+                } else {
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+                }
+                ctx.restore();
+            });
+
+            particles = particles.filter(p => p.life > 0);
+            if (particles.length > 0) {
+                animId = requestAnimationFrame(animateParticles);
+            } else {
+                animId = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        const celebrateBtn = document.getElementById('celebrate-btn');
+        if (celebrateBtn) {
+            celebrateBtn.addEventListener('click', launchCelebration);
+        }
+
+        // ==========================================
+        // 4. نافذة الرسائل الأنيقة وتأكيد الحضور (RSVP)
+        // ==========================================
+        const modal = document.getElementById('custom-modal');
+        const modalBox = document.getElementById('modal-box');
+        const modalTitle = document.getElementById('modal-title');
+        const modalText = document.getElementById('modal-text');
+
+        function showModal(title, text) {
+            modalTitle.textContent = title;
+            modalText.textContent = text;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalBox.classList.remove('scale-95', 'opacity-0');
+                modalBox.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function hideModal() {
+            modalBox.classList.remove('scale-100', 'opacity-100');
+            modalBox.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        document.getElementById('close-modal').addEventListener('click', hideModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) hideModal();
+        });
+
+        document.getElementById('rsvp-btn').addEventListener('click', () => {
+            launchCelebration();
+            showModal(
+                'يسعدنا حضوركم! 🎓',
+                'تم تأكيد حضورك لحفل تخرج المهندسة حنان غياث العكيلي. ننتظركم بكل شوق يوم السبت 9 / 1 / 2027 الساعة 12:00 ظهراً في مسرح جامعة الجزيرة الخاصة - مسرح الهندسات.'
+            );
+        });
+
+        // ==========================================
+        // 5. إضافة رسائل التهنئة فوراً للوحة (رسالة فقط بدون اسم)
+        // ==========================================
+        const wishForm = document.getElementById('wish-form');
+        const wishesBoard = document.getElementById('wishes-board');
+
+        wishForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const message = document.getElementById('wish-message').value.trim();
+
+            if (!message) return;
+
+            const card = document.createElement('div');
+            card.className = 'p-5 rounded-3xl bg-cream border border-roseGold/50 shadow-sm hover:-translate-y-1 transition-transform';
+
+            card.innerHTML = `
+                <div class="flex items-center justify-end mb-2">
+                    <span class="text-roseGold text-lg">🎓</span>
+                </div>
+                <p class="text-espresso/85 text-sm leading-relaxed"></p>
+            `;
+            card.querySelector('p').textContent = message;
+
+            wishesBoard.prepend(card);
+            wishForm.reset();
+            launchCelebration();
+        });
+    </script>
+</body>
+</html>
